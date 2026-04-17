@@ -2,10 +2,13 @@ package br.com.digithink.service;
 
 import java.sql.SQLException;
 
+import javax.persistence.EntityManager;
+
 import br.com.digithink.dao.AluguelDAO;
 import br.com.digithink.modelo.Aluguel;
 import br.com.digithink.modelo.Cliente;
 import br.com.digithink.modelo.Veiculo;
+import br.com.digithink.util.JPAUtil;
 
 public class AluguelService {
     /**
@@ -23,7 +26,8 @@ public class AluguelService {
         aluguel.setQuantidadeDias(quantidadeDias);
         aluguel.setValorTotal(quantidadeDias*veiculoSelecionado.getValorDiaria());
 
-        AluguelDAO aluguelDAO = new AluguelDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        AluguelDAO aluguelDAO = new AluguelDAO(em);
         aluguelDAO.salvarAlguel(aluguel);
 
         System.out.println("Dados do Aluguel:");
@@ -36,13 +40,12 @@ public class AluguelService {
     /*** 
     Método que recebe uma lista de aluguéis cadastrados
     e imprime um ArrayList de aluguel
-     * @throws SQLException 
     */
-    public static void listarAlugueis() throws SQLException {
+    public static void listarAlugueis() {
 
-        AluguelDAO aluguelDAO = new AluguelDAO();
-
-
+        EntityManager em = JPAUtil.getEntityManager();
+        AluguelDAO aluguelDAO = new AluguelDAO(em);
+        
         System.out.println("Lista de aluguéis cadastrados:");
     
         System.out.println("ID \t Cliente \t\t Veículo\tQuantidade de Dias \tValor Total");
@@ -53,29 +56,35 @@ public class AluguelService {
         System.out.println("-----------------------------------------------------------------------------------");
     }
     
-    public static void deletarPorCodigoCliente(int idCliente) throws SQLException{
+    public static void deletarPorCodigoCliente(int idCliente){
 
-        AluguelDAO aluguelDAO = new AluguelDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+
+        AluguelDAO aluguelDAO = new AluguelDAO(em);
         aluguelDAO.deletarPorCodigoCliente(idCliente);
     }
 
-    public static void deletarPorCodigoVeiculo(int idVeiculo) throws SQLException{
+    public static void deletarPorCodigoVeiculo(int idVeiculo){
 
-        AluguelDAO aluguelDAO = new AluguelDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+
+        AluguelDAO aluguelDAO = new AluguelDAO(em);
         aluguelDAO.deletarPorCodigoCliente(idVeiculo);
     }
 
-        public static void deletarAluguel(int idAluguel) throws SQLException {
+    public static void deletarAluguel(int idAluguel){
 
-        AluguelDAO aluguelDAO = new AluguelDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        AluguelDAO aluguelDAO = new AluguelDAO(em); 
+
         aluguelDAO.deletarAluguel(idAluguel);
         System.out.println("Aluguel removido com sucesso!");
     }
 
-        public static Aluguel buscarAluguelPorID(int idAluguel) throws SQLException {
+    public static Aluguel buscarAluguelPorID(int idAluguel) throws SQLException {
 
-        
-        AluguelDAO aluguelDAO = new AluguelDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        AluguelDAO aluguelDAO = new AluguelDAO(em);
 
         Aluguel aluguelSelecionado = aluguelDAO.buscarPorId(idAluguel);
 
@@ -92,9 +101,11 @@ public class AluguelService {
     
     }
 
-    public static void atualizarAluguel(Aluguel aluguel) throws SQLException {
+    public static void atualizarAluguel(Aluguel aluguel){
 
-        AluguelDAO aluguelDAO = new AluguelDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        AluguelDAO aluguelDAO = new AluguelDAO(em);
+
         aluguelDAO.atualizarAlguel(aluguel);
 
         System.out.println("Dados do Aluguel:");

@@ -3,8 +3,12 @@ package br.com.digithink.service;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
+
+import javax.persistence.EntityManager;
+
 import br.com.digithink.dao.ClienteDAO;
 import br.com.digithink.modelo.Cliente;
+import br.com.digithink.util.JPAUtil;
 
 public class ClienteService {
     /***
@@ -13,9 +17,8 @@ public class ClienteService {
      * @param scanner
      * @param clientesList
      * @param clienteInput
-     * @throws SQLException 
      */
-    public static void gerarClienteInput(Scanner scanner) throws SQLException {
+    public static void gerarClienteInput(Scanner scanner) {
         System.out.print("Nome: ");
         String nome = scanner.nextLine();
     
@@ -24,12 +27,14 @@ public class ClienteService {
         System.out.print("Telefone: ");
         String telefone = scanner.nextLine();
 
-        Cliente clienteInput = new Cliente(idade);
+        Cliente clienteInput = new Cliente();
         clienteInput.setIdade(idade);
         clienteInput.setNome(nome); 
         clienteInput.setTelefone(telefone);
 
-        ClienteDAO clienteDAO = new ClienteDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        ClienteDAO clienteDAO = new ClienteDAO(em);
+
         clienteDAO.salvarCliente(clienteInput);
         
     }
@@ -38,11 +43,11 @@ public class ClienteService {
      * e imprime um ArrayList de Cliente
      * @param scanner
      * @param clientesList
-     * @throws SQLException 
      */
-    public static void imprimirClientes() throws SQLException {
+    public static void imprimirClientes() {
         
-        ClienteDAO clienteDao = new ClienteDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        ClienteDAO clienteDao = new ClienteDAO(em);
 
         List<Cliente> listaClientes = clienteDao.listarClientes();
 
@@ -75,13 +80,13 @@ public class ClienteService {
      * @param clientesList 
      * @param codigoCliente
      * @return clienteSelecionado
-     * @throws SQLException 
      */
-    public static Cliente buscarClientePorID(int codigoCliente) throws SQLException {
+    public static Cliente buscarClientePorID(int codigoCliente){
         
-        ClienteDAO clienteDAO = new ClienteDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        ClienteDAO clienteDao = new ClienteDAO(em);
 
-        Cliente clienteSelecionado = clienteDAO.buscarPorId(codigoCliente);
+        Cliente clienteSelecionado = clienteDao.buscarPorId(codigoCliente);
     
         System.out.println("Cliente selecionado");
         System.out.println("Nome: " + clienteSelecionado.getNome());
@@ -90,15 +95,17 @@ public class ClienteService {
         return clienteSelecionado;
     }
 
-    public static void deletarCliente(int idCliente) throws SQLException{
+    public static void deletarCliente(int idCliente){
 
-        ClienteDAO clienteDAO = new ClienteDAO();
-        clienteDAO.deletarCliente(idCliente);
+        EntityManager em = JPAUtil.getEntityManager();
+        ClienteDAO clienteDao = new ClienteDAO(em);
+
+        clienteDao.deletarCliente(idCliente);
 
         System.out.println("Cliente removido com sucesso!");
         
     }
-    public static void atualizarCliente(Cliente cliente, Scanner scanner) throws SQLException {
+    public static void atualizarCliente(Cliente cliente, Scanner scanner){
         
         System.out.print("Nome: ");
         String nome = scanner.nextLine();
@@ -112,8 +119,10 @@ public class ClienteService {
         cliente.setIdade(idade);
         cliente.setTelefone(telefone);
 
-        ClienteDAO clienteDAO = new ClienteDAO();
-        clienteDAO.atualizarCliente(cliente);
+        EntityManager em = JPAUtil.getEntityManager();
+        ClienteDAO clienteDao = new ClienteDAO(em);
+    
+        clienteDao.atualizarCliente(cliente);
 
 
     }

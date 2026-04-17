@@ -4,20 +4,24 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Scanner;
 
+import javax.persistence.EntityManager;
+
 import br.com.digithink.modelo.Aluguel;
 import br.com.digithink.modelo.Cliente;
 import br.com.digithink.modelo.Veiculo;
 import br.com.digithink.service.AluguelService;
-import br.com.digithink.service.ClienteService; 
+import br.com.digithink.service.ClienteService;
 import br.com.digithink.service.Utilitarios;
 import br.com.digithink.service.VeiculoService;
+import br.com.digithink.util.JPAUtil;
 
 public class RentCar
 {
-    public static void main( String[] args) throws InterruptedException, IOException, SQLException
-    {
+    public static void main( String[] args) throws InterruptedException, IOException, SQLException{
 
-        Scanner scanner = new Scanner(System.in);
+        EntityManager em = JPAUtil.getEntityManager();
+
+        Scanner scanner = new Scanner(System.in);   
 
         while (true) {
 
@@ -54,7 +58,10 @@ public class RentCar
                 break;
 
                 case 4: // Deletar clientes
+                    
                     Integer idClienteExcluir = ClienteService.gerarCodigoCliente(scanner);
+                    
+                    //Deletar todos alugueis do cliente
                     AluguelService.deletarPorCodigoCliente(idClienteExcluir);
                     ClienteService.deletarCliente(idClienteExcluir);
                     Utilitarios.pressionarEnter(scanner);

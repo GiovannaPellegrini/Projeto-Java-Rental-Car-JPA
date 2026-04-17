@@ -4,8 +4,12 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
+import javax.persistence.EntityManager;
+
+import br.com.digithink.dao.ClienteDAO;
 import br.com.digithink.dao.VeiculoDAO;
 import br.com.digithink.modelo.Veiculo;
+import br.com.digithink.util.JPAUtil;
 
 public class VeiculoService {
 
@@ -37,7 +41,8 @@ public class VeiculoService {
         veiculoInput.setAnoFabricacao(anoFabricacao);
         veiculoInput.setValorDiaria(valorDiaria);
       
-        VeiculoDAO veiculoDAO = new VeiculoDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        VeiculoDAO veiculoDAO = new VeiculoDAO(em);
         veiculoDAO.salvarVeiculo(veiculoInput);
     
         System.out.println("Veículo cadastrado com sucesso");
@@ -49,9 +54,10 @@ public class VeiculoService {
      */
     public static void imprimirVeiculos() throws SQLException {
 
-        VeiculoDAO veiculoDAO = new VeiculoDAO();
+        EntityManager em = JPAUtil.getEntityManager();
+        VeiculoDAO veiculoDao = new VeiculoDAO(em);
 
-        List<Veiculo> listaVeiculos = veiculoDAO.listarVeiculos();
+        List<Veiculo> listaVeiculos = veiculoDao.listarVeiculos();
         
         System.out.println("Lista de veiculos cadastrados:");
         System.out.println("ID \t\t Marca \t\t Nome \t\tAno de Fabricação \t Valor da Diária");
@@ -84,7 +90,10 @@ public class VeiculoService {
      */
     public static Veiculo buscarVeiculoPorID(int codigoVeiculo) throws SQLException {
 
-        Veiculo veiculoSelecionado = VeiculoDAO.buscarPorId(codigoVeiculo);
+        EntityManager em = JPAUtil.getEntityManager();
+        VeiculoDAO veiculoDao = new VeiculoDAO(em);
+
+        Veiculo veiculoSelecionado = veiculoDao.buscarPorId(codigoVeiculo);
     
         System.out.println("Veículo selecionado:");
         System.out.println("Nome: " + veiculoSelecionado.getNome());
@@ -96,8 +105,10 @@ public class VeiculoService {
     
     public static void deletarVeiculo(int idVeiculo) throws SQLException {
 
-        VeiculoDAO veiculoDAO = new VeiculoDAO();
-        veiculoDAO.deletarVeiculo(idVeiculo);
+        EntityManager em = JPAUtil.getEntityManager();
+        VeiculoDAO veiculoDao = new VeiculoDAO(em);
+
+        veiculoDao.deletarVeiculo(idVeiculo);
 
         System.out.println("Veículo removido com sucesso!");
     }
@@ -120,7 +131,9 @@ public class VeiculoService {
         veiculo.setAnoFabricacao(anoFabricacao);
         veiculo.setValorDiaria(valorDiaria);
 
-        VeiculoDAO veiculoDAO = new VeiculoDAO();
-        veiculoDAO.atualizarVeiculo(veiculo);
+        EntityManager em = JPAUtil.getEntityManager();
+        VeiculoDAO veiculoDao = new VeiculoDAO(em);
+
+        veiculoDao.atualizarVeiculo(veiculo);
     }
 }
